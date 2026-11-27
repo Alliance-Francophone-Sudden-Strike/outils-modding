@@ -103,5 +103,8 @@ python3 hs2_aps_tool.py pack   "../Run/APRM/lang.aps" --section UNITS --from "..
 `"FZFF"` + u32 body length; body = each file's data deflate-compressed in
 16 KB chunks, zlib streams back to back (0-byte files have no stream); then a
 compressed directory of 20-byte records `(name_offset, 8, index+streams_before,
-size, 16384)` and a compressed `\0`-separated name table (cp1252, `\` paths).
+size, 16384)`, a compressed `\0`-separated name table (cp1252, `\` paths) and a
+compressed table of u32 stream offsets (each stream's start, then the file's
+end, file by file; the record's third field indexes it). The map editor reads
+file data through the offsets table and shows "Insufficient memory." without it.
 Verified by byte-identical extraction of all 1562 entries of `lang.aps`.

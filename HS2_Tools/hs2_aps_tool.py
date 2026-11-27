@@ -11,8 +11,12 @@ Format "FZFF" (reverse-engineered and verified on lang.aps, 1562/1562 files):
              (a 0-byte file has no stream)
     tail   : u32 comp_len, u32 count,  u32 20      + zlib(records)
              u32 comp_len, u32 1,      u32 nameslen + zlib(name table)
+             u32 comp_len, u32 n,      u32 4        + zlib(stream offsets)
+    offsets: u32 file offset of each stream, then of the file's end, file
+             by file (n = streams + files); the map editor reads blocks
+             through this table and fails without it ("Insufficient memory.")
     record : u32 name_off, u32 8, u32 (index + streams_before), u32 size,
-             u32 16384
+             u32 16384   (the third field indexes the offsets table)
 
 Usage:
     python3 hs2_aps_tool.py                  -> opens the GUI in your browser
@@ -131,17 +135,19 @@ def write_aps(path, entries, level=6):
     body = bytearray()
     recs = bytearray()
     names = bytearray()
-    stream_count = 0
-    for i, (name, data) in enumerate(entries):
+    offsets = []  # each stream's start, then the file's end (the record's index points here)
+    for name, data in entries:
         noff = len(names)
         names += name.encode(ENC) + b"\x00"
-        recs += struct.pack("<IIIII", noff, 8, i + stream_count, len(data), CHUNK)
+        recs += struct.pack("<IIIII", noff, 8, len(offsets), len(data), CHUNK)
         for off in range(0, len(data), CHUNK):
+            offsets.append(8 + len(body))
             body += zlib.compress(data[off : off + CHUNK], level)
-            stream_count += 1
+        offsets.append(8 + len(body))
 
     crecs = zlib.compress(bytes(recs), level)
     cnames = zlib.compress(bytes(names), level)
+    coffs = zlib.compress(struct.pack("<%dI" % len(offsets), *offsets), level)
     blob = (
         MAGIC
         + struct.pack("<I", len(body))
@@ -150,6 +156,8 @@ def write_aps(path, entries, level=6):
         + crecs
         + struct.pack("<III", len(cnames), 1, len(names))
         + cnames
+        + struct.pack("<III", len(coffs), len(offsets), 4)
+        + coffs
     )
     Path(path).write_bytes(blob)
 
