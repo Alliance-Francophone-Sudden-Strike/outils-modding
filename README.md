@@ -6,6 +6,16 @@ Cette collection rassemble des utilitaires autrefois distribués principalement 
 
 > **Important :** ces outils sont anciens et certains n’ont plus été maintenus depuis de nombreuses années. Leur compatibilité avec les systèmes modernes peut varier. Faites toujours une sauvegarde des fichiers originaux avant toute modification.
 
+## How to play
+
+[![Revolution banner](./images/revolution-banner.png)](https://sudden-strike-alliance.fr/revolution/)
+
+**Sudden Strike** but modernized with a widescreen menu, AI players, new settings and a brand-new multiplayer lobby.
+
+With Sudden Strike Revolution, you'll also get improved historical accuracy and resilience for all units, better-tuned targeting priorities, and other enhancements that make the gameplay experience more realistic and enjoyable. Bring your friends. :)
+
+**[Join us on Discord!](https://sudden-strike-alliance.fr/discord/)**
+
 ## Contenu de la collection
 
 ### Animation et effets
@@ -111,12 +121,12 @@ Le tutoriel accompagne les outils audio et décrit notamment le processus d’in
 
 Contrairement au reste de la collection, ces outils sont **récents et maintenus**. Ils ciblent **Hidden Stroke II** et le moteur **Sudden Strike 2**, pas SS1/SSF/SSRW. Python 3.8+, sans dépendance, interface dans le navigateur (macOS et Windows). Dossier : [`HS2_Tools/`](HS2_Tools/README.md), licence MIT.
 
-| Outil                  | Description                                                                                                                                                                                      |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **HS2 Mission Editor** | Édite les convois de renfort, l'expérience, les joueurs et les scripts de chaque carte. L'onglet **Prompt** ajuste les renforts en langage naturel, avec aperçu et sauvegarde avant écriture.   |
-| **HS2 APS Tool**       | Décompacte et recompacte `lang.aps` et toute archive FZFF.                                                                                                                                       |
-| **HS2 Unit Comparator** | Comparateur d'unités, page HTML autonome.                                                                                                                                                       |
-| **decompile_aps.py**   | Décompression brute d'une archive `.aps` en ligne de commande.                                                                                                                                   |
+| Outil                   | Description                                                                                                                                                                                   |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **HS2 Mission Editor**  | Édite les convois de renfort, l'expérience, les joueurs et les scripts de chaque carte. L'onglet **Prompt** ajuste les renforts en langage naturel, avec aperçu et sauvegarde avant écriture. |
+| **HS2 APS Tool**        | Décompacte et recompacte `lang.aps` et toute archive FZFF.                                                                                                                                    |
+| **HS2 Unit Comparator** | Comparateur d'unités, page HTML autonome.                                                                                                                                                     |
+| **decompile_aps.py**    | Décompression brute d'une archive `.aps` en ligne de commande.                                                                                                                                |
 
 ## Documentation incluse
 
